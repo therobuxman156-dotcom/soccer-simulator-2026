@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚽ Football Manager - La Carrière</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="screen-welcome" class="screen active">
+        <div class="welcome-container">
+            <div class="welcome-header">
+                <div class="ball-icon">⚽</div>
+                <h1>FOOTBALL MANAGER</h1>
+                <h2>La Carrière</h2>
+                <p class="welcome-subtitle">De la Division 8 au sommet de la Division 1. Sauras-tu devenir Champion ?</p>
+            </div>
+            <div class="welcome-section">
+                <h3>📦 Étape 1 : Choisis le nom de ton club</h3>
+                <div id="club-suggestions" class="club-suggestions">
+                    <button class="club-suggestion" data-name="FC Dynamo">FC Dynamo</button>
+                    <button class="club-suggestion" data-name="AS Phoenix">AS Phoenix</button>
+                    <button class="club-suggestion" data-name="Olympic FC">Olympic FC</button>
+                </div>
+                <div class="input-row">
+                    <input type="text" id="club-name-input" placeholder="Ou tape ton propre nom de club..." maxlength="30">
+                </div>
+                <p id="club-name-display" class="selected-name"></p>
+            </div>
+            <div class="welcome-section">
+                <h3>🎨 Étape 2 : Choisis ton style de coach</h3>
+                <div class="coach-styles">
+                    <button class="coach-style-btn" data-style="tactician">
+                        <span class="style-icon">🧠</span>
+                        <strong>Tacticien Offensif</strong>
+                        <small>+3 Attaque au départ</small>
+                        <small>Choix tactiques en match plus impactants</small>
+                    </button>
+                    <button class="coach-style-btn" data-style="financial">
+                        <span class="style-icon">💰</span>
+                        <strong>Gestionnaire Financier</strong>
+                        <small>Budget de départ : +30 000€</small>
+                        <small>Revenus de match augmentés de 25%</small>
+                    </button>
+                    <button class="coach-style-btn" data-style="motivator">
+                        <span class="style-icon">🔥</span>
+                        <strong>Meneur d'Hommes</strong>
+                        <small>Moral de départ : 85/100</small>
+                        <small>Joueurs plus performants quand le moral est haut</small>
+                    </button>
+                </div>
+            </div>
+            <div class="welcome-section">
+                <h3>👕 Étape 3 : Choisis tes couleurs</h3>
+                <div class="color-pickers">
+                    <div class="color-picker-group">
+                        <label>Couleur principale</label>
+                        <input type="color" id="color-primary" value="#00d96e">
+                    </div>
+                    <div class="color-picker-group">
+                        <label>Couleur secondaire</label>
+                        <input type="color" id="color-secondary" value="#ffffff">
+                    </div>
+                </div>
+            </div>
+            <div class="welcome-section">
+                <h3>🏅 Étape 4 : Choisir la division de départ</h3>
+                <p style="font-size:0.85rem; color:var(--text-faint); margin-bottom:8px;">Attention : Votre équipe aura le niveau d'une Division 8, quel que soit votre choix !</p>
+                <select id="starting-division" style="background:var(--bg); color:var(--text); padding:10px; border:1px solid var(--border); border-radius:var(--radius-sm); width:100%; font-family:var(--font-b); font-size:1rem; outline:none;">
+                    <option value="8">Division 8 (Débutant)</option>
+                    <option value="7">Division 7</option>
+                    <option value="6">Division 6</option>
+                    <option value="5">Division 5</option>
+                    <option value="4">Division 4</option>
+                    <option value="3">Division 3</option>
+                    <option value="2">Division 2</option>
+                    <option value="1">Division 1 (Cauchemar)</option>
+                </select>
+            </div>
+            <button id="btn-start-game" class="btn btn-primary btn-large" disabled>
+                🚀 Lancer ma carrière !
+            </button>
+        </div>
+    </div>
+
+    <div id="screen-dashboard" class="screen">
+        <div class="dashboard-header">
+            <div class="club-badge" id="club-badge"></div>
+            <div class="club-info">
+                <h2 id="club-name-display-dash"></h2>
+                <div>
+                    <span id="division-badge" class="division-badge"></span>
+                    <span id="season-badge" class="season-badge"></span>
+                    <span id="objective-badge" class="season-badge">🎯 <span id="season-objective-display">-</span></span>
+                </div>
+            </div>
+            <div class="header-stats">
+                <div class="stat-box">
+                    <span class="stat-label">💰 Budget</span>
+                    <span class="stat-value" id="budget-display">0€</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">😄 Moral</span>
+                    <span class="stat-value" id="morale-display">50</span>
+                    <div class="moral-bar"><div class="moral-fill" id="moral-bar-fill"></div></div>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">👔 Conseil</span>
+                    <span class="stat-value" id="board-confidence-display">60</span>
+                    <div class="moral-bar"><div class="moral-fill" id="board-bar-fill" style="width:60%;"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" data-target="panel-main">🏠 Accueil</button>
+            <button class="nav-tab" data-target="panel-squad">👥 Effectif</button>
+            <button class="nav-tab" data-target="panel-market">🔁 Mercato</button>
+            <button class="nav-tab" data-target="panel-cup">🏆 Coupe</button>
+        </div>
+
+        <div class="dashboard-body">
+            <div class="dash-panel" id="panel-main">
+                <div class="dash-col dash-col-left">
+                    <div class="panel">
+                        <h3>📊 Niveau de l'Équipe</h3>
+                        <div class="team-levels">
+                            <div class="level-row"><span class="level-label">⚡ Attaque</span><div class="level-bar"><div class="level-fill" id="level-atk"></div></div><span class="level-val" id="val-atk">0</span></div>
+                            <div class="level-row"><span class="level-label">🎯 Milieu</span><div class="level-bar"><div class="level-fill" id="level-mid"></div></div><span class="level-val" id="val-mid">0</span></div>
+                            <div class="level-row"><span class="level-label">🛡️ Défense</span><div class="level-bar"><div class="level-fill" id="level-def"></div></div><span class="level-val" id="val-def">0</span></div>
+                            <div class="level-row total-row"><span class="level-label">⭐ Global</span><div class="level-bar"><div class="level-fill level-fill-total" id="level-ovr"></div></div><span class="level-val" id="val-ovr">0</span></div>
+                        </div>
+                        <div id="squad-summary" class="squad-summary" style="margin-top:10px;font-size:0.82rem;"></div>
+                    </div>
+                    <div class="panel">
+                        <h3>📋 Calendrier</h3>
+                        <div id="fixture-list" class="fixture-list"></div>
+                    </div>
+                    <div class="panel">
+                        <h3>📈 Forme récente</h3>
+                        <div id="recent-form" class="recent-form"></div>
+                    </div>
+                </div>
+
+                <div class="dash-col dash-col-center">
+                    <div class="panel panel-event" id="event-panel">
+                        <h3>📰 Événement</h3>
+                        <div id="event-content" class="event-content"></div>
+                    </div>
+                    <div class="panel panel-next-match">
+                        <h3>🏟️ Prochain Match</h3>
+                        <div id="next-match-info" class="next-match-info"></div>
+                        <button id="btn-play-match" class="btn btn-primary btn-large">⚡ Jouer le match</button>
+                    </div>
+                    <div class="panel">
+                        <h3>🏪 Boutique d'Améliorations</h3>
+                        <div id="shop-items" class="shop-items"></div>
+                    </div>
+                </div>
+
+                <div class="dash-col dash-col-right">
+                    <div class="panel">
+                        <h3>🏆 Classement</h3>
+                        <div id="league-table" class="league-table"></div>
+                        <div class="legend">
+                            <span class="legend-item legend-promo">▲ Montée</span>
+                            <span class="legend-item legend-rel">▼ Descente</span>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <h3>🥇 Meilleurs Buteurs</h3>
+                        <div id="top-scorers-list" class="top-scorers-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dash-panel" id="panel-squad" style="display:none;">
+                <div class="panel" style="flex:1;">
+                    <h3>👥 Mon Effectif</h3>
+                    <p style="color:var(--text-faint);font-size:0.85rem;margin-bottom:10px;">Utilisez ↕ pour basculer titulaire/remplaçant · 💵 pour vendre (85% de la valeur). Les stats de l'équipe sont calculées à partir des titulaires. <strong style="color:var(--accent);">Gérez la Condition de vos joueurs !</strong></p>
+                    <div id="squad-list" class="squad-list"></div>
+                </div>
+            </div>
+
+            <div class="dash-panel" id="panel-market" style="display:none;">
+                <div class="panel" style="flex:1;">
+                    <h3>🔁 Marché des Transferts</h3>
+                    <p style="color:var(--text-faint);font-size:0.85rem;margin-bottom:10px;">Budget disponible: <strong style="color:var(--primary);" id="market-budget-display">0€</strong></p>
+                    <div id="transfer-list" class="squad-list"></div>
+                </div>
+            </div>
+
+            <div class="dash-panel" id="panel-cup" style="display:none;">
+                <div class="panel" style="flex:1;overflow:auto;">
+                    <h3>🏆 Coupe Nationale</h3>
+                    <div id="cup-content"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="screen-match" class="screen">
+        <div class="match-header">
+            <div class="match-team match-team-home">
+                <div class="match-team-badge" id="match-badge-home"></div>
+                <span class="match-team-name" id="match-team-home-name"></span>
+            </div>
+            <div class="match-scoreboard">
+                <span class="match-score" id="match-score-home">0</span>
+                <span class="match-score-separator">-</span>
+                <span class="match-score" id="match-score-away">0</span>
+            </div>
+            <div class="match-team match-team-away">
+                <div class="match-team-badge" id="match-badge-away"></div>
+                <span class="match-team-name" id="match-team-away-name"></span>
+            </div>
+        </div>
+        <div class="match-timer">
+            <div class="timer-bar"><div class="timer-fill" id="timer-fill"></div></div>
+            <span class="timer-text" id="match-timer-text">0'</span>
+            <span class="match-half" id="match-half-text">1ère Mi-temps</span>
+        </div>
+        <div class="match-commentary" id="match-commentary"></div>
+        <div class="match-tactical" id="match-tactical">
+            <h3>⏸️ TEMPS MORT - Choix Tactique</h3>
+            <p id="tactical-situation"></p>
+            <div id="tactical-choices" class="tactical-choices"></div>
+        </div>
+        <div class="match-controls">
+            <button id="btn-match-auto" class="btn btn-secondary">⏩ Mode Auto</button>
+            <button id="btn-match-next" class="btn btn-primary">▶ Lancer le match (temps réel)</button>
+        </div>
+    </div>
+
+    <div id="screen-postmatch" class="screen">
+        <div class="postmatch-container">
+            <h2 id="postmatch-title">Résultat du Match</h2>
+            <div class="postmatch-scoreboard">
+                <span id="pm-team-home"></span>
+                <span class="pm-score" id="pm-score"></span>
+                <span id="pm-team-away"></span>
+            </div>
+            <div class="postmatch-stats" id="postmatch-stats"></div>
+            <div class="postmatch-summary">
+                <h3>💰 Impact Financier</h3>
+                <p id="pm-money"></p>
+                <h3>📊 Évolution du Moral & Conseil</h3>
+                <p id="pm-morale"></p>
+                <h3>🏆 Classement Mis à Jour</h3>
+                <div id="pm-table" class="league-table"></div>
+            </div>
+            <button id="btn-continue-dashboard" class="btn btn-primary btn-large">📊 Retour au Tableau de Bord</button>
+        </div>
+    </div>
+
+    <div id="screen-endseason" class="screen">
+        <div class="endseason-container">
+            <h2 id="endseason-title">🏁 Fin de Saison</h2>
+            <div id="endseason-result" class="endseason-result"></div>
+            <div id="endseason-stats" class="endseason-stats"></div>
+            <div id="endseason-table" class="league-table"></div>
+            <div class="endseason-offers" id="endseason-offers"></div>
+            <button id="btn-next-season" class="btn btn-primary btn-large">🌟 Saison Suivante</button>
+        </div>
+    </div>
+
+    <div id="screen-victory" class="screen">
+        <div class="victory-container">
+            <div class="trophy">🏆</div>
+            <h1>CHAMPION DE DIVISION 1 !</h1>
+            <h2>Tu as conquis le sommet du football !</h2>
+            <div id="victory-stats" class="victory-stats"></div>
+            <p class="victory-quote">"Le talent gagne des matchs, mais le travail d'équipe et l'intelligence gagnent des championnats."</p>
+            <button class="btn btn-primary btn-large" onclick="location.reload()">🔄 Recommencer une nouvelle carrière</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

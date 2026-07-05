@@ -1,0 +1,14 @@
+{
+  "name": "soccermatch",
+  "version": "1.0.0",
+  "description": "Football Manager - La Carriere",
+  "main": "index.html",
+  "scripts": {
+    "start": "http-server -p 8000 -c-1 --cors",
+    "dev": "http-server -p 8000 -c-1 --cors -o /index.html"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
